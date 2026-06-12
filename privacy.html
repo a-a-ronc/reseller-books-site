@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Reseller Books</title>
+  <meta name="description" content="Reseller Books privacy policy: your sales data stays on your machine. No server, no analytics, no tracking.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="./"><span class="mark">RB</span> Reseller Books</a>
+      <nav class="site"><a href="./#features">Features</a><a href="./#pricing">Pricing</a><a href="./#guides">Guides</a></nav>
+    </div>
+  </header>
+
+  <article>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective June 9, 2026</p>
+
+    <p>Reseller Books is built around one principle: <b>your sales data is yours, and it stays on your machine.</b></p>
+
+    <h2>What the extension does</h2>
+    <p>Reseller Books turns sales information from marketplace pages <b>you visit while logged into your own
+    accounts</b> (Poshmark, Mercari), CSV files <b>you choose to import</b> (eBay transaction reports), and
+    entries <b>you type in</b> into a local bookkeeping ledger with optional exports.</p>
+
+    <h2>What data is collected, and where it lives</h2>
+    <table>
+      <tr><th>Data</th><th>Where it is stored</th><th>Where it is sent</th></tr>
+      <tr><td>Captured sales (item, price, fees, shipping, dates, order ids)</td><td>Locally, in Chrome extension storage on your device</td><td>Nowhere, unless you enable Sheets sync (below)</td></tr>
+      <tr><td>Manual sales, COGS/sourcing notes, expenses</td><td>Locally, in Chrome extension storage</td><td>Same as above</td></tr>
+      <tr><td>eBay CSV files you import</td><td>Parsed locally in your browser; the file itself is not retained</td><td>Nowhere</td></tr>
+      <tr><td>Settings</td><td>Locally, in Chrome extension storage</td><td>Nowhere</td></tr>
+    </table>
+    <p><b>Reseller Books has no server.</b> We cannot see your sales, your profits, or anything else. There is no
+    analytics or tracking code in the extension.</p>
+
+    <h2>Optional connections (all off by default)</h2>
+    <ul>
+      <li><b>Google Sheets sync (Pro):</b> if you connect Google, the extension writes your ledger to a
+      spreadsheet <b>in your own Google Drive</b> using the narrow <code>drive.file</code> scope — it can only
+      touch spreadsheets it created, and cannot read the rest of your Drive. Disconnect any time from Settings;
+      you can also revoke access at myaccount.google.com/permissions.</li>
+      <li><b>Payments (Pro):</b> subscriptions are processed by ExtensionPay (extensionpay.com) and Stripe. We
+      never see or store your card details.</li>
+      <li><b>Site-config updates:</b> the extension may fetch a small static configuration file that tells it
+      where sales data lives on marketplace pages. This is a plain download — no data about you is sent with it
+      beyond the standard web request.</li>
+    </ul>
+
+    <h2>What the extension never does</h2>
+    <ul>
+      <li>Never posts, edits, relists, shares, or deletes anything on any marketplace — it is read-only on your own pages.</li>
+      <li>Never sells, shares, or transmits your data to data brokers, advertisers, or anyone else.</li>
+      <li>Never collects browsing history; content scripts run only on the marketplace domains listed in the extension's permissions.</li>
+    </ul>
+
+    <h2>Permissions, in plain English</h2>
+    <ul>
+      <li><b>storage</b> — save your ledger locally.</li>
+      <li><b>alarms</b> — schedule background sync/config refresh while Chrome is open.</li>
+      <li><b>identity</b> — only used if you connect Google Sheets.</li>
+      <li><b>poshmark.com / mercari.com host access</b> — show the capture button and read sales data on your own seller pages.</li>
+    </ul>
+
+    <h2>Data deletion</h2>
+    <p>Settings → Your data → <i>download a backup</i> or <i>erase all data</i>. Uninstalling the extension also
+    deletes all locally stored data. Spreadsheets in your Google Drive are yours and are never deleted by us.</p>
+
+    <h2>Changes &amp; contact</h2>
+    <p>If this policy changes, the updated version ships with the extension update and is posted at this URL.
+    Questions: <a href="mailto:accenaar0@gmail.com">accenaar0@gmail.com</a>.</p>
+  </article>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 Reseller Books</span>
+      <a href="./">Home</a>
+      <span style="margin-left:auto">Not affiliated with Poshmark, Mercari, or eBay. Not tax advice.</span>
+    </div>
+  </footer>
+</body>
+</html>

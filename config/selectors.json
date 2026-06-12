@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updatedAt": "2026-06-09",
+  "comment": "Per-site extraction config. JSON-first (embedded state), DOM fallback. Host an updated copy at CONFIG.SELECTORS_URL (or the options-page override) to fix a marketplace change without a store re-review. fieldKeys are synonym lists used by the heuristic order-array scanner; fill in salesPath/fields with explicit paths once verified against live pages for an exact match.",
+  "sites": {
+    "poshmark": {
+      "label": "Poshmark",
+      "urlPatterns": [
+        "poshmark\\.com/order/sales",
+        "poshmark\\.com/order/my_sales"
+      ],
+      "json": {
+        "strategies": [
+          { "type": "scriptMarker", "marker": "window.__INITIAL_STATE__" },
+          { "type": "scriptMarker", "marker": "__PRELOADED_STATE__" },
+          { "type": "scriptId", "id": "__NEXT_DATA__" }
+        ],
+        "salesPath": "",
+        "fields": {},
+        "fieldKeys": {
+          "orderId": ["order_id", "orderId", "display_order_id", "id", "order_no"],
+          "itemTitle": ["title", "item_title", "listing_title", "name"],
+          "salePrice": ["order_total", "listing_price", "sale_price", "price", "total_price_amount"],
+          "shippingCharged": ["buyer_shipping_amount", "shipping_price", "shipping_amount"],
+          "platformFees": ["poshmark_fee", "commission", "seller_fee", "fee_amount"],
+          "paymentFees": ["payment_fee", "processing_fee"],
+          "shippingCost": ["seller_shipping_discount", "label_cost", "seller_paid_shipping"],
+          "netPayout": ["net_seller_amount", "seller_earnings", "net_earnings", "earnings", "seller_amount"],
+          "soldAt": ["order_date", "sold_at", "purchased_at", "booked_at", "created_at"]
+        },
+        "requiredGroups": ["orderId", "salePrice|netPayout"],
+        "moneyScale": 1
+      },
+      "dom": {
+        "saleRow": "[data-et-name*='order'], .order__container, .sales-history tbody tr, table tbody tr",
+        "fields": {
+          "orderId": { "selector": "a[href*='/order/']", "attr": "href", "regex": "/order/([A-Za-z0-9]+)" },
+          "itemTitle": { "selector": "[class*='title']" },
+          "salePrice": { "selector": "[class*='price'], [class*='amount']", "parse": "money" },
+          "netPayout": { "selector": "[class*='earning'], [class*='net']", "parse": "money" },
+          "soldAt": { "selector": "time, [class*='date']", "parse": "date" }
+        }
+      }
+    },
+    "mercari": {
+      "label": "Mercari",
+      "urlPatterns": [
+        "mercari\\.com/mypage/listings/sold",
+        "mercari\\.com/mypage/orders",
+        "mercari\\.com/selling/sold",
+        "mercari\\.com/transaction"
+      ],
+      "json": {
+        "strategies": [
+          { "type": "scriptId", "id": "__NEXT_DATA__" },
+          { "type": "scriptMarker", "marker": "window.__APOLLO_STATE__" },
+          { "type": "scriptMarker", "marker": "window.__relayPayloads__" }
+        ],
+        "salesPath": "",
+        "fields": {},
+        "fieldKeys": {
+          "orderId": ["order_id", "orderId", "id", "item_id", "itemId", "transaction_id"],
+          "itemTitle": ["name", "item_name", "itemName", "title"],
+          "salePrice": ["price", "sold_price", "sale_price", "item_price"],
+          "shippingCharged": ["buyer_shipping_fee", "shipping_charged"],
+          "platformFees": ["selling_fee", "sales_fee", "fee", "commission", "service_fee"],
+          "paymentFees": ["payment_processing_fee", "processing_fee", "transaction_fee"],
+          "shippingCost": ["shipping_fee", "shipping_cost", "seller_shipping_fee", "shipping_payer_fee"],
+          "netPayout": ["net_proceeds", "seller_proceeds", "profit", "net_sales", "sales_profit"],
+          "soldAt": ["sold_date", "soldDate", "completed_at", "order_date", "updated", "created"]
+        },
+        "requiredGroups": ["orderId", "salePrice|netPayout"],
+        "moneyScale": 1
+      },
+      "dom": {
+        "saleRow": "[data-testid*='SoldItem'], [data-testid*='ListingRow'], li[class*='sold'], table tbody tr",
+        "fields": {
+          "orderId": { "selector": "a[href*='/item/'], a[href*='/order_status/'], a[href*='/transaction/']", "attr": "href", "regex": "/(?:item|order_status|transaction)/(m?[0-9A-Za-z]+)" },
+          "itemTitle": { "selector": "[data-testid*='ItemName'], [class*='name'], [class*='title']" },
+          "salePrice": { "selector": "[data-testid*='Price'], [class*='price']", "parse": "money" },
+          "soldAt": { "selector": "time, [class*='date']", "parse": "date" }
+        }
+      }
+    }
+  }
+}

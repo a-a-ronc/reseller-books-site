@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reseller Books — Poshmark, Mercari & eBay sales tracker with Schedule C export</title>
+  <meta name="description" content="A Chrome extension that turns your Poshmark, Mercari & eBay sales into a Schedule C-ready ledger. Capture sales, track COGS and fees, reconcile your 1099-K, export to CSV or Google Sheets.">
+  <meta property="og:title" content="Reseller Books — the reseller spreadsheet that fills itself in">
+  <meta property="og:description" content="Capture Poshmark & Mercari sales, import eBay CSVs, track COGS, and walk into tax season with Schedule C numbers that reconcile against your 1099-K.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="./"><span class="mark">RB</span> Reseller Books</a>
+      <nav class="site">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#guides">Guides</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a class="btn primary" href="mailto:accenaar0@gmail.com?subject=Reseller%20Books%20beta">Get early access</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <span class="kicker">For Poshmark · Mercari · eBay resellers</span>
+    <h1>The reseller spreadsheet<br>that fills itself in</h1>
+    <p class="sub">Reseller Books captures your sales — price, fees, shipping, dates — straight from your own
+      seller pages, tracks what you paid for every item, and hands you Schedule C numbers that actually
+      reconcile against your 1099-K.</p>
+    <a class="btn primary" href="mailto:accenaar0@gmail.com?subject=Reseller%20Books%20beta">Get early access</a>
+    <a class="btn" href="#how">See how it works</a>
+    <p class="small muted" style="margin-top:12px">Coming soon to the Chrome Web Store · your data never leaves your computer</p>
+    <img class="shot" src="assets/ledger.png" alt="Reseller Books ledger showing captured sales with fees, COGS and profit per item" width="1280" height="800" loading="eager">
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Bookkeeping that keeps up with your closet</h2>
+      <p class="lead">Built for part-time and full-time resellers who are done copy-pasting into spreadsheets — and done guessing at tax time.</p>
+      <div class="grid3">
+        <div class="card"><div class="emoji">⚡</div><h3>One-click capture</h3>
+          <p>Open your Poshmark or Mercari sales page and click <b>Capture sales</b>. Prices, fees, shipping, dates — recorded. Re-capturing updates, never duplicates.</p></div>
+        <div class="card"><div class="emoji">📄</div><h3>eBay CSV import</h3>
+          <p>Drop in Seller Hub's transaction report. Orders, refunds, fee credits, and shipping labels get sorted into the right buckets automatically.</p></div>
+        <div class="card"><div class="emoji">🏷️</div><h3>COGS &amp; sourcing</h3>
+          <p>Attach what you paid, where you sourced it, and when — right in the ledger. Profit per item, finally accurate.</p></div>
+        <div class="card"><div class="emoji">🧾</div><h3>Schedule C summary</h3>
+          <p>Gross receipts, returns, COGS, fees, shipping, expenses — mapped to Schedule C lines for you and your tax preparer.</p></div>
+        <div class="card"><div class="emoji">🔍</div><h3>1099-K reconciliation</h3>
+          <p>Compare your captured gross against each platform's Box 1a and see exactly where any difference comes from before you file.</p></div>
+        <div class="card"><div class="emoji">🔒</div><h3>Private by design</h3>
+          <p>Everything stays on your computer or in your own Google Sheet. No server, no analytics, and never any posting or relisting on your accounts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <h2>Three ways in, one clean ledger out</h2>
+      <p class="lead">However you sell, it all lands in the same place.</p>
+      <div class="steps">
+        <div class="step"><b>Capture as you browse</b><p class="muted small">A green button appears on your own Poshmark / Mercari sales pages. Click it. Done.</p></div>
+        <div class="step"><b>Import your eBay report</b><p class="muted small">Seller Hub → Payments → Reports → Transaction report. Drag, drop, mapped.</p></div>
+        <div class="step"><b>Add the rest by hand</b><p class="muted small">Garage sale flips, booth rent, mileage, poly mailers — manual entries and a Schedule C expense log.</p></div>
+      </div>
+      <p style="text-align:center;margin-top:34px"><img src="assets/schedule-c.png" alt="Year-end Schedule C summary with gross receipts, COGS, fees and net profit" style="max-width:860px;width:100%;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)"></p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="lead">Start free. Upgrade when your volume does.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <p class="muted small">forever</p>
+          <ul>
+            <li>1 marketplace</li>
+            <li>25 captured sales / month</li>
+            <li>Manual entries &amp; expense log</li>
+            <li>CSV export</li>
+            <li class="no">eBay CSV import</li>
+            <li class="no">Schedule C &amp; 1099-K views</li>
+          </ul>
+        </div>
+        <div class="price-card pro">
+          <h3>Pro</h3>
+          <div class="price">$4.99<span style="font-size:15px;font-weight:600">/mo</span></div>
+          <p class="muted small">or $49/year (2 months free)</p>
+          <ul>
+            <li>All marketplaces, unlimited sales</li>
+            <li>eBay CSV import</li>
+            <li>Year-end Schedule C summary</li>
+            <li>1099-K reconciliation</li>
+            <li>Google Sheets sync</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" style="background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <h2>Reseller bookkeeping guides</h2>
+      <p class="lead">Practical, platform-specific answers — no fluff.</p>
+      <div class="grid3">
+        <div class="card"><h3><a href="posts/poshmark-sales-export-spreadsheet.html">How to export your Poshmark sales to a spreadsheet</a></h3>
+          <p>Poshmark's built-in sales report, what it leaves out, and how to keep a live ledger instead.</p></div>
+        <div class="card"><h3><a href="posts/mercari-1099k-reconcile.html">How to reconcile your Mercari 1099-K</a></h3>
+          <p>Why Box 1a never matches your payouts, and the 15-minute process to prove your number.</p></div>
+        <div class="card"><h3><a href="posts/ebay-transaction-report-explained.html">eBay's transaction report, explained</a></h3>
+          <p>Order, Refund, Shipping label, Payout — what each row type means for your Schedule C.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="wrap faq">
+      <h2>Questions resellers actually ask</h2>
+      <p class="lead"></p>
+      <details><summary>Is this allowed by Poshmark / Mercari / eBay?</summary>
+        <p>Reseller Books is read-only on your own sales pages — it records what you can already see, only when
+        you ask it to. It never posts, shares, relists, follows, or automates any action on your accounts, and
+        eBay data comes from eBay's own CSV export.</p></details>
+      <details><summary>Where does my data live?</summary>
+        <p>In your browser's local extension storage, and — only if you turn on sync — in a Google Sheet in your
+        own Drive. There is no Reseller Books server. <a href="privacy.html">Read the privacy policy</a>.</p></details>
+      <details><summary>Will this file my taxes?</summary>
+        <p>No, and that's deliberate. It produces clean, Schedule-C-mapped numbers for you and your tax preparer.
+        Bookkeeping software, not tax advice.</p></details>
+      <details><summary>What about Depop, Whatnot, Etsy, Facebook Marketplace?</summary>
+        <p>Manual entry works for all of them today; native capture is prioritized by user requests. Email us
+        with what you sell on — it genuinely moves the roadmap.</p></details>
+      <details><summary>What happens if a marketplace changes its pages?</summary>
+        <p>Capture rules live in a small config file the extension can update on its own, so fixes ship in hours
+        — not store-review weeks.</p></details>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 Reseller Books</span>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="mailto:accenaar0@gmail.com">Contact</a>
+      <span style="margin-left:auto">Not affiliated with Poshmark, Mercari, or eBay. Not tax advice.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eBay's Transaction Report, Explained for Resellers (Row by Row)</title>
+  <meta name="description" content="Order, Refund, Shipping label, Payout — what every row type in eBay's Seller Hub transaction report means, and which columns actually matter for your Schedule C.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="../"><span class="mark">RB</span> Reseller Books</a>
+      <nav class="site"><a href="../#guides">Guides</a><a href="../privacy.html">Privacy</a></nav>
+    </div>
+  </header>
+
+  <article>
+    <h1>eBay's transaction report, explained for resellers</h1>
+    <p class="meta">Updated June 2026 · 6 min read</p>
+
+    <p>eBay actually gives you the best raw bookkeeping data of any marketplace — one CSV with every dollar that
+    moved. The catch: it mixes five different kinds of rows in one file, and summing the wrong column can
+    overstate your income by thousands. Here's the decoder ring.</p>
+
+    <h2>Getting the report</h2>
+    <p><b>Seller Hub → Payments → Reports → Transaction report</b> → pick your date range (do a full calendar
+    year for taxes) → Download CSV. Heads up: the first few lines are a preamble, not data — the real header row
+    starts at "Transaction creation date".</p>
+
+    <h2>The row types</h2>
+    <table>
+      <tr><th>Type</th><th>What it is</th><th>What to do with it</th></tr>
+      <tr><td><b>Order</b></td><td>A sale. Item subtotal, buyer-paid shipping, and fees (as negatives).</td>
+        <td>This is your income row — one ledger entry per order number.</td></tr>
+      <tr><td><b>Refund</b></td><td>Money returned to a buyer, with fee <i>credits</i> (positive fee values).</td>
+        <td>Record as negative revenue; the fee credits reduce your year's fee total.</td></tr>
+      <tr><td><b>Shipping label</b></td><td>A label you bought, tied to an order number.</td>
+        <td>A deductible cost — attach it to the order (or postage expenses).</td></tr>
+      <tr><td><b>Payout</b></td><td>eBay moving your money to your bank.</td>
+        <td><b>Ignore for income.</b> Counting payouts double-counts everything.</td></tr>
+      <tr><td><b>Other fees / disputes</b></td><td>One-off charges (dispute fees, etc.).</td>
+        <td>Deductible fees; attach to the order if one is referenced.</td></tr>
+    </table>
+
+    <h2>The three classic mistakes</h2>
+    <ol>
+      <li><b>Summing "Net amount" for everything.</b> That column nets out payouts and label purchases too —
+      it's a cash-flow column, not an income column. Income lives in the Order rows.</li>
+      <li><b>Missing the fee credits on refunds.</b> When eBay refunds your final value fee, that's a positive
+      number in a fee column on the Refund row. Skip it and you'll overstate your fee deduction.</li>
+      <li><b>Forgetting late labels.</b> A label bought the day after the order appears as its own row — the
+      Order row's "Net amount" doesn't know about it. Match labels to orders by order number.</li>
+    </ol>
+
+    <h2>Mapping it to Schedule C</h2>
+    <ul>
+      <li><b>Gross receipts:</b> item subtotal + buyer-paid shipping from Order rows</li>
+      <li><b>Returns &amp; allowances:</b> Refund row amounts</li>
+      <li><b>Commissions &amp; fees:</b> all fee columns from Order rows, minus refund-row fee credits</li>
+      <li><b>Postage:</b> Shipping label rows</li>
+      <li><b>COGS:</b> not in this report at all — eBay doesn't know what you paid. This is on you to track.</li>
+    </ul>
+
+    <div class="cta-box">
+      <b>Or drop the CSV on Reseller Books and skip the decoding.</b>
+      It detects the header row, maps the columns (and remembers your mapping), merges multi-item orders,
+      attaches labels to their orders by order number, treats refunds and fee credits correctly, and skips
+      payout rows — then adds it all to the same ledger as your Poshmark and Mercari sales.
+      <p style="margin-top:10px"><a class="btn primary" href="mailto:accenaar0@gmail.com?subject=Reseller%20Books%20beta">Get early access</a></p>
+    </div>
+
+    <p class="disclaimer">This article is general information for resellers, not tax advice. eBay changes report
+    columns occasionally; verify against your own download. Reseller Books is not affiliated with eBay.</p>
+  </article>
+
+  <footer class="site">
+    <div class="wrap"><span>© 2026 Reseller Books</span><a href="../">Home</a>
+      <a href="poshmark-sales-export-spreadsheet.html">Next: Poshmark sales to a spreadsheet →</a></div>
+  </footer>
+</body>
+</html>
